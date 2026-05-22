@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "494107362508",
+    "project_id": "musity-78e88",
+    "storage_bucket": "musity-78e88.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:494107362508:android:8ac8ad99776836ad9cee69",
+        "android_client_info": {
+          "package_name": "com.example.musity"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDi4cH5lkwbzI__1P5JndN_Jbq2AFNFXYA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

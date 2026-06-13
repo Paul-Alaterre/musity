@@ -10,11 +10,6 @@ class PlaceIdentification extends StatelessWidget{
       backgroundColor: const Color(0xFF120D04),
       body: SafeArea(
         child: Container(
-          margin: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            border: Border.all(color: const Color(0xFFC8922A), width: 1.5),
-            borderRadius: BorderRadius.circular(24),
-          ),
           child: Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,

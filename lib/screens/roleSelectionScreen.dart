@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'placeIdentification.dart';
+import 'package:musity/screens/establishment/loginScreen.dart';
+import 'customers/scannerScreen.dart';
 
 class RoleSelectionScreen extends StatelessWidget {
   const RoleSelectionScreen({super.key});
@@ -38,7 +39,7 @@ class RoleSelectionScreen extends StatelessWidget {
                   onTap: () => Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => const PlaceIdentification(),
+                      builder: (context) => const ScannerScreen(),
                     ),
                   )
                 ),
@@ -49,7 +50,12 @@ class RoleSelectionScreen extends StatelessWidget {
                 _RoleButton(
                   label: 'Un établissement',
                   filled: true,
-                  onTap: () {},
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => LoginScreen(),
+                    ),
+                  ),
                 ),
               ],
             ),

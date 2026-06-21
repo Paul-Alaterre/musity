@@ -1,6 +1,8 @@
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:musity/services/authService.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:musity/screens/establishment/loginScreen.dart';
+import 'package:musity/screens/establishment/homePage.dart';
 
 class RegisterScreen extends StatefulWidget{
   const RegisterScreen({super.key});
@@ -10,45 +12,46 @@ class RegisterScreen extends StatefulWidget{
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
-
-  final _formKey = GlobalKey<FormState>(); //donne l'identifiant de l'état du formulaire
+  final AuthService _authService = AuthService();
+  final _formKey = GlobalKey<FormState>();
+  final _pseudoController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
 
   bool _isLoading = false;
-  String? _errorMessage;
 
   @override
   void dispose() {
+    _pseudoController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
     _confirmPasswordController.dispose();
     super.dispose();
   }
 
-  Future<void> _signIn() async {
+  Future<void> _register() async {
     if (!_formKey.currentState!.validate()) return;
 
-    setState(() {
-      _isLoading = true;
-      _errorMessage = null;
-    });
+    setState(() => _isLoading = true);
 
-    try {
-      await FirebaseAuth.instance.createUserWithEmailAndPassword(
-        email: _emailController.text.trim(),
-        password: _passwordController.text.trim(),
+    final user = await _authService.signUp(
+      _emailController.text.trim(),
+      _passwordController.text.trim(),
+      _pseudoController.text.trim()
+    );
+
+    setState(() => _isLoading = false);
+
+    if (user != null) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => HomePage()),
       );
-    } on FirebaseAuthException catch(e){
-      setState(() {
-        _errorMessage = e.code;
-      });
-    } finally {
-      setState(() {
-        _isLoading = false;
-      });
-
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(_authService.errorMessage ?? 'Erreur inconnue')),
+      );
     }
   }
   @override
@@ -62,6 +65,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   key : _formKey,
                   child: Column(
                       children : [
+                        TextFormField(
+                          controller: _pseudoController,
+                          keyboardType: TextInputType.emailAddress,
+                          decoration: const InputDecoration(labelText: "Nom de l'établissement")
+                        ),
                         TextFormField(
                           controller: _emailController,
                           keyboardType: TextInputType.emailAddress,
@@ -98,16 +106,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             return null;
                           },
                         ),
-                        if (_errorMessage != null)
-                          Text(
-                            _errorMessage!,
-                            style: const TextStyle(color: Colors.red),
-                          ),
-                        _isLoading
-                            ? const CircularProgressIndicator()
-                            : ElevatedButton(
-                          onPressed: _signIn,
-                          child: const Text('Créer un compte'),
+                        ElevatedButton(
+                          onPressed: _isLoading ? null : _register,
+                          child: _isLoading
+                              ? const SizedBox(
+                            height: 20,
+                            width: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                              : const Text("S'inscrire"),
                         ),
                         TextButton(
                           onPressed: () {
